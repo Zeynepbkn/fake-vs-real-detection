@@ -1,0 +1,26 @@
+{
+  "resnet50": {
+    "epoch": 3,
+    "sha256": "b82b7503072b07002f7aae0550ec99306d31f68bb15e9c6f1d644b563bae3655",
+    "checkpoint": "resnet50\\runs\\42\\best.pt",
+    "trainable": 23512130
+  },
+  "se_resnet50": {
+    "epoch": 3,
+    "sha256": "6efdc77dd9401bf73dcdc80cf17a2f0684825c25610e27082b693a81969e8b45",
+    "checkpoint": "se_resnet50\\runs\\42\\best.pt",
+    "trainable": 26043122
+  },
+  "frozen": {
+    "epoch": 12,
+    "sha256": "beae9b97c9731e59f60772090ed87ec9ccfae9d932a04a47a8dcae5fcfa3e2e1",
+    "checkpoint": "frozen\\runs\\42\\best.pt",
+    "trainable": 4098
+  },
+  "lora": {
+    "epoch": 3,
+    "sha256": "5b6b0ce2e9675ce9a78d32cfeb4bcee605f08ee46efef1ad8add95e5231e8ad8",
+    "checkpoint": "reports\\cifake\\best.pt",
+    "trainable": 266242
+  }
+}

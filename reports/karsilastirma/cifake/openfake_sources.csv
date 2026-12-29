@@ -1,0 +1,89 @@
+model,source,label,n,predicted_fake,fake_rate
+ResNet50,aurora-20-1-25,1,21,21,1.0
+ResNet50,docci,0,1600,1599,0.999375
+ResNet50,ernie-image,1,43,43,1.0
+ResNet50,ernie-image-turbo,1,71,71,1.0
+ResNet50,flux.2-klein-9b,1,919,919,1.0
+ResNet50,frames-23-1-25,1,25,25,1.0
+ResNet50,gpt-image-1.5,1,581,581,1.0
+ResNet50,gpt-image-2,1,53,53,1.0
+ResNet50,halfmoon-4-4-25,1,26,26,1.0
+ResNet50,ideogram-2.0,1,29,29,1.0
+ResNet50,illustrious,1,724,724,1.0
+ResNet50,imagenet,0,3405,3404,0.9997063142437592
+ResNet50,lumina-17-2-25,1,58,58,1.0
+ResNet50,midjourney-7,1,431,430,0.9976798143851509
+ResNet50,nano-banana-pro,1,48,48,1.0
+ResNet50,recraft-v2,1,24,24,1.0
+ResNet50,recraft-v3,1,93,93,1.0
+ResNet50,seedream-v5.0,1,42,42,1.0
+ResNet50,sora-2,1,66,66,1.0
+ResNet50,veo-3,1,252,251,0.996031746031746
+ResNet50,wan-video-2.5,1,123,123,1.0
+ResNet50,z-image-turbo,1,1366,1363,0.9978038067349927
+SE-ResNet50,aurora-20-1-25,1,21,21,1.0
+SE-ResNet50,docci,0,1600,1600,1.0
+SE-ResNet50,ernie-image,1,43,43,1.0
+SE-ResNet50,ernie-image-turbo,1,71,71,1.0
+SE-ResNet50,flux.2-klein-9b,1,919,919,1.0
+SE-ResNet50,frames-23-1-25,1,25,25,1.0
+SE-ResNet50,gpt-image-1.5,1,581,581,1.0
+SE-ResNet50,gpt-image-2,1,53,53,1.0
+SE-ResNet50,halfmoon-4-4-25,1,26,26,1.0
+SE-ResNet50,ideogram-2.0,1,29,29,1.0
+SE-ResNet50,illustrious,1,724,724,1.0
+SE-ResNet50,imagenet,0,3405,3404,0.9997063142437592
+SE-ResNet50,lumina-17-2-25,1,58,58,1.0
+SE-ResNet50,midjourney-7,1,431,430,0.9976798143851509
+SE-ResNet50,nano-banana-pro,1,48,48,1.0
+SE-ResNet50,recraft-v2,1,24,24,1.0
+SE-ResNet50,recraft-v3,1,93,93,1.0
+SE-ResNet50,seedream-v5.0,1,42,42,1.0
+SE-ResNet50,sora-2,1,66,66,1.0
+SE-ResNet50,veo-3,1,252,252,1.0
+SE-ResNet50,wan-video-2.5,1,123,123,1.0
+SE-ResNet50,z-image-turbo,1,1366,1365,0.9992679355783309
+Frozen DINOv2,aurora-20-1-25,1,21,21,1.0
+Frozen DINOv2,docci,0,1600,1523,0.951875
+Frozen DINOv2,ernie-image,1,43,41,0.9534883720930233
+Frozen DINOv2,ernie-image-turbo,1,71,71,1.0
+Frozen DINOv2,flux.2-klein-9b,1,919,859,0.9347116430903155
+Frozen DINOv2,frames-23-1-25,1,25,25,1.0
+Frozen DINOv2,gpt-image-1.5,1,581,570,0.9810671256454389
+Frozen DINOv2,gpt-image-2,1,53,51,0.9622641509433962
+Frozen DINOv2,halfmoon-4-4-25,1,26,26,1.0
+Frozen DINOv2,ideogram-2.0,1,29,29,1.0
+Frozen DINOv2,illustrious,1,724,719,0.9930939226519337
+Frozen DINOv2,imagenet,0,3405,2852,0.8375917767988252
+Frozen DINOv2,lumina-17-2-25,1,58,58,1.0
+Frozen DINOv2,midjourney-7,1,431,427,0.9907192575406032
+Frozen DINOv2,nano-banana-pro,1,48,43,0.8958333333333334
+Frozen DINOv2,recraft-v2,1,24,23,0.9583333333333334
+Frozen DINOv2,recraft-v3,1,93,92,0.989247311827957
+Frozen DINOv2,seedream-v5.0,1,42,42,1.0
+Frozen DINOv2,sora-2,1,66,64,0.9696969696969697
+Frozen DINOv2,veo-3,1,252,241,0.9563492063492064
+Frozen DINOv2,wan-video-2.5,1,123,120,0.975609756097561
+Frozen DINOv2,z-image-turbo,1,1366,1344,0.9838945827232797
+DINOv2 + LoRA,aurora-20-1-25,1,21,21,1.0
+DINOv2 + LoRA,docci,0,1600,1542,0.96375
+DINOv2 + LoRA,ernie-image,1,43,42,0.9767441860465116
+DINOv2 + LoRA,ernie-image-turbo,1,71,71,1.0
+DINOv2 + LoRA,flux.2-klein-9b,1,919,903,0.9825897714907508
+DINOv2 + LoRA,frames-23-1-25,1,25,25,1.0
+DINOv2 + LoRA,gpt-image-1.5,1,581,579,0.9965576592082617
+DINOv2 + LoRA,gpt-image-2,1,53,52,0.9811320754716981
+DINOv2 + LoRA,halfmoon-4-4-25,1,26,26,1.0
+DINOv2 + LoRA,ideogram-2.0,1,29,29,1.0
+DINOv2 + LoRA,illustrious,1,724,724,1.0
+DINOv2 + LoRA,imagenet,0,3405,2993,0.8790014684287812
+DINOv2 + LoRA,lumina-17-2-25,1,58,58,1.0
+DINOv2 + LoRA,midjourney-7,1,431,430,0.9976798143851509
+DINOv2 + LoRA,nano-banana-pro,1,48,48,1.0
+DINOv2 + LoRA,recraft-v2,1,24,24,1.0
+DINOv2 + LoRA,recraft-v3,1,93,92,0.989247311827957
+DINOv2 + LoRA,seedream-v5.0,1,42,42,1.0
+DINOv2 + LoRA,sora-2,1,66,66,1.0
+DINOv2 + LoRA,veo-3,1,252,251,0.996031746031746
+DINOv2 + LoRA,wan-video-2.5,1,123,122,0.991869918699187
+DINOv2 + LoRA,z-image-turbo,1,1366,1362,0.9970717423133236

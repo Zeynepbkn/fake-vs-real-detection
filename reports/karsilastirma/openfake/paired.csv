@@ -1,0 +1,5 @@
+test,model_a,model_b,accuracy_delta_pp,ci95_low,ci95_high,only_a_correct,only_b_correct
+OpenFake,DINOv2 + LoRA,Frozen DINOv2,6.69,5.96,7.42,1039,370
+OpenFake,SE-ResNet50,ResNet50,-3.56,-4.24,-2.9,419,775
+CIFAKE,DINOv2 + LoRA,Frozen DINOv2,0.01,-0.09499061968209459,0.115011501150115,58,56
+CIFAKE,SE-ResNet50,ResNet50,-0.555,-1.6795087473757873,0.5953816751277937,6749,6860

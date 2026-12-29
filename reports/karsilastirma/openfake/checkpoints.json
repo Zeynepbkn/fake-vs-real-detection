@@ -1,0 +1,26 @@
+{
+  "resnet50": {
+    "epoch": 2,
+    "sha256": "b3485f699644f4e39bf988c484837abb77bc8806b0a3fd79d2c2b04363a30d64",
+    "checkpoint": "resnet50\\openfake\\runs\\42\\best.pt",
+    "trainable": 23512130
+  },
+  "se_resnet50": {
+    "epoch": 2,
+    "sha256": "a3277819ca88768df3b2145010869b0f7b0d2914d238f100e2bb4385a635bc8f",
+    "checkpoint": "se_resnet50\\openfake\\runs\\42\\best.pt",
+    "trainable": 26043122
+  },
+  "frozen": {
+    "epoch": 3,
+    "sha256": "26540aa88237027b426a0fd3684598e5f76726bf7f6f6cc88aac8a4f37e41560",
+    "checkpoint": "frozen\\openfake\\runs\\42\\best.pt",
+    "trainable": 4098
+  },
+  "lora": {
+    "epoch": 3,
+    "sha256": "8693c28eb156d7a52cf474ac99a3d8aedfb327366a8c38285c699381798e7992",
+    "checkpoint": "reports\\extend_125k\\best.pt",
+    "trainable": 266242
+  }
+}

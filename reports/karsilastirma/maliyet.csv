@@ -1,0 +1,9 @@
+train,model,epochs,best,total,trainable,approx_seconds,seconds_per_epoch,peak_gpu_mib,log
+CIFAKE,ResNet50,6,3,23512130,23512130,2344,390.7,,resnet50/runs/42/progress.log
+CIFAKE,SE-ResNet50,6,3,26043122,26043122,3303,550.5,,se_resnet50/runs/42/progress.log
+CIFAKE,Frozen DINOv2,13,12,304372738,4098,8510,654.6,,frozen/runs/42/progress.log
+CIFAKE,DINOv2 + LoRA,6,3,304638980,266242,8686,1447.7,,cifake_progress.log
+OpenFake,ResNet50,3,2,23512130,23512130,3452,1150.7,,resnet50/openfake/runs/42/progress.log
+OpenFake,SE-ResNet50,3,2,26043122,26043122,3926,1308.7,,se_resnet50/openfake/runs/42/progress.log
+OpenFake,Frozen DINOv2,3,3,304372738,4098,4138,1379.3,,frozen/openfake/runs/42/progress.log
+OpenFake,DINOv2 + LoRA,3,3,304638980,266242,4934,1644.7,,extend_progress.log

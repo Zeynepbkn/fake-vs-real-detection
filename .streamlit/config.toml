@@ -1,0 +1,14 @@
+[theme]
+base="light"
+primaryColor="#007869"
+backgroundColor="#F5F7F9"
+secondaryBackgroundColor="#E9EFF3"
+textColor="#172F40"
+font="sans serif"
+[server]
+port=8527
+address="127.0.0.1"
+headless=true
+maxUploadSize=15
+[browser]
+gatherUsageStats=false
