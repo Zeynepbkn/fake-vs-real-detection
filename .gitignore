@@ -4,6 +4,7 @@
 !README.md
 !requirements.txt
 !assets/comparison.png
+!assets/training_size.png
 !/analyze_transfer.py
 !/app.py
 !/cifake.py
@@ -22,6 +23,7 @@
 !/smoke_app.py
 !/smoke_comparison.py
 !/train.py
+!/training_size.py
 !/.streamlit/config.toml
 !/frozen/train.py
 !/resnet50/train.py
@@ -30,6 +32,7 @@
 !/reports/cifake/comparison.csv
 !/reports/karsilastirma/tum_testler.csv
 !/reports/karsilastirma/maliyet.csv
+!/reports/karsilastirma/training_size.csv
 !/reports/karsilastirma/aktarim.csv
 !/reports/karsilastirma/aktarim.png
 !/reports/karsilastirma/cifake/comparison.csv

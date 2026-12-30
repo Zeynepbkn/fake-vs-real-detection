@@ -47,15 +47,56 @@ python -m streamlit run app.py
 
 Open [the local dashboard](http://127.0.0.1:8527) and select **Deney sonuçları** (experiment results). A fresh checkout includes aggregate metrics and plots. Live prediction requires the local model files. Datasets, trained weights, individual predictions and training logs are excluded.
 
-## Experiment design
+## Datasets
 
-| Source | Training | Validation for model selection | Test |
-|---|---:|---:|---:|
-| [CIFAKE](https://doi.org/10.1109/ACCESS.2024.3356122) | 91,400 | 6,000 | 20,000 |
-| [OpenFake](https://huggingface.co/datasets/ComplexDataLab/OpenFake) | 125,000 | 6,000 | 10,000 |
+### Where to download them
 
-- **CIFAKE** pairs CIFAR-10 photographs with synthetic images at 32 × 32 pixels. The original test partition is preserved. Duplicate RGB content is filtered during training set construction.
-- **OpenFake** supplies real images and outputs from multiple generators. The numbers above describe the selected subset.
+| Dataset | Download | Real images | Synthetic images |
+|---|---|---|---|
+| CIFAKE ([paper](https://doi.org/10.1109/ACCESS.2024.3356122)) | [Kaggle](https://www.kaggle.com/datasets/birdy654/cifake-real-and-ai-generated-synthetic-images) | CIFAR-10 | Stable Diffusion |
+| OpenFake ([paper](https://arxiv.org/abs/2509.09495)) | [Hugging Face](https://huggingface.co/datasets/ComplexDataLab/OpenFake) | LAION and Pexels for training, DOCCI and ImageNet for testing | Multiple generators |
+
+- **CIFAKE** is downloaded manually. Save the archive as `local/cifake/data.zip`.
+- **OpenFake** is downloaded by the code. [fetch.py](fetch.py) pins revision `d55c35d7425ae688a161c5026000352e0e91d331`, and [prepare.py](prepare.py) selects the subset. Expect to download roughly 170 GB or more.
+
+The images are not redistributed in this repository.
+
+### Train, validation and test split
+
+| Dataset | Part | Real | Synthetic | Total | Share |
+|---|---|---:|---:|---:|---:|
+| CIFAKE | Training | 45,700 | 45,700 | 91,400 | 78% |
+| | Validation | 3,000 | 3,000 | 6,000 | 5% |
+| | Test | 10,000 | 10,000 | 20,000 | 17% |
+| OpenFake | Training | 62,500 | 62,500 | 125,000 | 89% |
+| | Validation | 3,024 | 2,976 | 6,000 | 4% |
+| | Test | 5,005 | 4,995 | 10,000 | 7% |
+
+Weights are updated on the training images, checkpoints are selected on the validation images, and the test images are used for evaluation. The classes are balanced or nearly balanced, so accuracy is the primary metric.
+
+- **CIFAKE** images are 32 × 32 pixels. The original test partition is preserved. Duplicate RGB content is filtered during training set construction.
+- **OpenFake** counts describe the selected subset. None of the 20 generators in the test set appears in training, so even the same-source test contains unseen generators.
+
+## Fine-tuning DINOv2 with more data
+
+Before training the other models, DINOv2 + LoRA was fine-tuned on growing OpenFake subsets. Each subset contains the previous one. Every stage starts again from the same pretrained DINOv2 weights and runs for three epochs with seed 42.
+
+![Validation and test accuracy of DINOv2 + LoRA for 10K to 125K training images](assets/training_size.png)
+
+| Training images | Validation accuracy | Test accuracy | Test F1 | False positive rate | False negative rate | Test AUC |
+|---:|---:|---:|---:|---:|---:|---:|
+| 10,000 | 89.13% | 81.81% | 78.62% | 3.38% | 33.03% | 0.9330 |
+| 25,000 | 92.55% | 85.13% | 83.24% | 3.70% | 26.07% | 0.9595 |
+| 50,000 | 94.87% | 87.36% | 86.05% | 3.38% | 21.92% | 0.9673 |
+| 100,000 | 95.75% | 90.02% | 89.23% | 2.72% | 17.26% | 0.9751 |
+| 125,000 | 96.35% | **90.23%** | 89.45% | 2.44% | 17.12% | 0.9766 |
+
+Test accuracy rose by 8.21 points from 10K to 100K images, but by only 0.21 points from 100K to 125K. The size was chosen on the validation set, where 125K gave the best result and the gains were shrinking. The test results for the smaller stages were computed after that choice. The other three OpenFake models were then trained on the same 125,000 images.
+
+[Results](reports/karsilastirma/training_size.csv) · [Evaluation script](training_size.py)
+
+## Models
+
 - **DINOv2 ViT-L/14** uses a 224 × 224 input and 24 transformer blocks. A linear head receives the class token concatenated with mean patch features. The frozen variant trains 4,098 parameters. Rank-8 LoRA on query and value projections in the final eight blocks brings the total to 266,242 trainable parameters including the head.
 - **ResNet50** and **SE-ResNet50** fine-tune the backbone. The SE variant adds channel attention in each bottleneck.
 
@@ -63,8 +104,8 @@ Open [the local dashboard](http://127.0.0.1:8527) and select **Deney sonuçları
 
 The original training pipeline uses Windows file locking, an NVIDIA GPU with BF16 support and CUDA-enabled PyTorch. Install matching GPU builds of torch and torchvision before installing the remaining requirements. Dataset preparation downloads large shards. Use a separate checkout for training because evaluation regenerates the tracked result tables.
 
-1. Place the [CIFAKE archive](https://www.kaggle.com/datasets/birdy654/cifake-real-and-ai-generated-synthetic-images) at `local/cifake/data.zip` with train and test directories containing REAL and FAKE. Save the [ResNet50 weights](https://download.pytorch.org/models/resnet50-11ad3fa6.pth) as `local/resnet50-11ad3fa6.pth`. The OpenFake and DINOv2 revisions are pinned in [fetch.py](fetch.py).
-2. Run the data preparation, pilot comparisons and LoRA training from the project root. Use Windows Command Prompt for the log redirections below.
+1. Place the [CIFAKE archive](#where-to-download-them) at `local/cifake/data.zip` with train and test directories containing REAL and FAKE. Save the [ResNet50 weights](https://download.pytorch.org/models/resnet50-11ad3fa6.pth) as `local/resnet50-11ad3fa6.pth`. The OpenFake and DINOv2 revisions are pinned in [fetch.py](fetch.py).
+2. Run the data preparation, the 10K to 125K fine-tuning stages and LoRA training from the project root. Use Windows Command Prompt for the log redirections below.
 
 ```bat
 python run.py
@@ -72,6 +113,7 @@ python final_train.py
 python -u extend.py > extend_progress.log
 python -u cifake.py > cifake_progress.log
 python detector.py
+python training_size.py --new-checkpoints
 ```
 
 3. Train the remaining six checkpoints and evaluate both directions.
